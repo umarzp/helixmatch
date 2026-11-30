@@ -1,0 +1,6 @@
+{
+  "name": "HelixMatch",
+  "description": "One Search. Multiple Matches. AI-powered mobile accessories compatibility finder for cross-brand phone cases and screen protectors using live Google Search grounding.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
