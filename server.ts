@@ -27,7 +27,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 3000;
 const IS_PROD = process.env.NODE_ENV === 'production';
 
-async function startServer() {
+export function createApp() {
   const app = express();
   app.set('trust proxy', 1);
   app.use(express.json({ limit: '64kb' }));
@@ -228,6 +228,12 @@ async function startServer() {
     res.send(buffer);
   });
 
+  return app;
+}
+
+async function startServer() {
+  const app = createApp();
+
   if (!IS_PROD) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
@@ -253,7 +259,7 @@ async function startServer() {
   });
 }
 
-startServer().catch((err) => {
+if (!process.env.VERCEL) startServer().catch((err) => {
   console.error('Failed to start HelixMatch server:', err);
   process.exit(1);
 });
